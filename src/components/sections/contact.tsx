@@ -24,7 +24,8 @@ export default function Contact() {
               Let&apos;s build something great together.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-primary-100">
-              Have a project in mind or just want to say hi? My inbox is always open.
+              Have a project in mind or just want to say hi? My inbox is always
+              open.
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}

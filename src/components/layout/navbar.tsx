@@ -11,7 +11,10 @@ export default function Navbar() {
       <Container className="grid h-18 grid-cols-[1fr_auto_1fr] items-center gap-4">
         <Logo />
 
-        <nav aria-label="Social links" className="flex items-center gap-5 md:gap-7">
+        <nav
+          aria-label="Social links"
+          className="flex items-center gap-5 md:gap-7"
+        >
           {SOCIAL_LINKS.map((link) => {
             const Icon = socialIcons[link.label as keyof typeof socialIcons];
             return (

@@ -5,9 +5,24 @@ import { cn } from "@/lib/utils";
 
 // Three shades of the brand blue, light to dark
 const cardStyles = [
-  { card: "bg-primary-100", number: "text-primary-700", title: "text-ink", text: "text-muted" },
-  { card: "bg-primary", number: "text-primary-100", title: "text-white", text: "text-primary-100" },
-  { card: "bg-primary-900", number: "text-primary-100", title: "text-white", text: "text-primary-100" },
+  {
+    card: "bg-primary-100",
+    number: "text-primary-700",
+    title: "text-ink",
+    text: "text-muted",
+  },
+  {
+    card: "bg-primary",
+    number: "text-primary-100",
+    title: "text-white",
+    text: "text-primary-100",
+  },
+  {
+    card: "bg-primary-900",
+    number: "text-primary-100",
+    title: "text-white",
+    text: "text-primary-100",
+  },
 ];
 
 export default function About() {
@@ -25,7 +40,9 @@ export default function About() {
             <h2 className="max-w-[56rem] font-display text-[1.75rem] leading-[1.1] font-medium text-ink uppercase text-balance sm:text-3xl xl:text-[2.25rem]">
               {ABOUT.headline}
             </h2>
-            <p className="mt-6 max-w-xl text-base text-muted md:mt-8">{ABOUT.description}</p>
+            <p className="mt-6 max-w-xl text-base text-muted md:mt-8">
+              {ABOUT.description}
+            </p>
           </div>
 
           {/* PLACEHOLDER: swap for a workspace photo when you have one */}
@@ -51,7 +68,9 @@ export default function About() {
                   style.card,
                 )}
               >
-                <p className={cn("self-end text-sm font-semibold", style.number)}>
+                <p
+                  className={cn("self-end text-sm font-semibold", style.number)}
+                >
                   ({String(i + 1).padStart(2, "0")})
                 </p>
                 <div>
@@ -63,7 +82,12 @@ export default function About() {
                   >
                     {item.title}
                   </h3>
-                  <p className={cn("mt-4 text-[15px] leading-relaxed", style.text)}>
+                  <p
+                    className={cn(
+                      "mt-4 text-[15px] leading-relaxed",
+                      style.text,
+                    )}
+                  >
                     {item.description}
                   </p>
                 </div>

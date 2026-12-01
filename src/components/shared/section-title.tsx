@@ -17,7 +17,9 @@ export default function SectionTitle({
 }: SectionTitleProps) {
   const light = tone === "light";
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center")}>
+    <div
+      className={cn("max-w-2xl", align === "center" && "mx-auto text-center")}
+    >
       <p
         className={cn(
           "text-sm font-semibold tracking-wide uppercase",
@@ -35,7 +37,12 @@ export default function SectionTitle({
         {title}
       </h2>
       {description && (
-        <p className={cn("mt-4 text-base md:text-lg", light ? "text-primary-100" : "text-muted")}>
+        <p
+          className={cn(
+            "mt-4 text-base md:text-lg",
+            light ? "text-primary-100" : "text-muted",
+          )}
+        >
           {description}
         </p>
       )}

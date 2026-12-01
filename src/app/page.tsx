@@ -1,5 +1,4 @@
 import Hero from "@/components/sections/hero";
-import About from "@/components/sections/about";
 import Work from "@/components/sections/work";
 import Services from "@/components/sections/services";
 import Testimonials from "@/components/sections/testimonials";
@@ -11,7 +10,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <About />
+      {/* Hidden for now: put <About /> back here to show it again */}
       <Work />
       <Services />
       <Testimonials />

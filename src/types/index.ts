@@ -5,15 +5,23 @@ export type NavLink = {
 
 export type Project = {
   title: string;
-  category: string;
+  role: string;
   year: string;
-  href: string;
+  description: string;
+  image: string; // file in public/
+  href: string; // full case study
+};
+
+export type ServiceShot = {
+  src: string; // file in public/
+  alt: string;
+  href: string; // Dribbble shot or case study
 };
 
 export type Service = {
   title: string;
   description: string;
-  tags: string[];
+  shots: ServiceShot[];
 };
 
 export type Testimonial = {

@@ -1,87 +1,180 @@
-import Link from "next/link";
+"use client"; // Watches scrolling to know which project is in view
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Container from "@/components/shared/container";
-import SectionTitle from "@/components/shared/section-title";
 import { ArrowUpRight } from "@/components/shared/icons";
+import SectionHeader from "@/components/shared/section-header";
 import { PROJECTS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import type { Project } from "@/types";
 
-const backgrounds = [
-  "from-primary-500 to-primary-700",
-  "from-primary-100 to-primary-500",
-  "from-primary-700 to-primary-900",
-  "from-primary-50 to-primary-100",
-];
+const pad = (n: number) => String(n).padStart(2, "0");
 
-// A simple screen mock-up, shown until real project images are added.
-function Mockup({ mobile, dark }: { mobile: boolean; dark: boolean }) {
-  const card = dark ? "bg-white" : "bg-white shadow-lg";
+function CaseStudyLink({ href }: { href: string }) {
   return (
-    <div
-      className={cn(
-        "rounded-2xl p-3 transition-transform duration-500 group-hover:-translate-y-2",
-        card,
-        mobile ? "h-[78%] w-[34%]" : "h-[62%] w-[72%]",
-      )}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink"
     >
-      <div className="flex gap-1.5">
-        <span className="size-2 rounded-full bg-primary-100" />
-        <span className="size-2 rounded-full bg-primary-100" />
-        <span className="size-2 rounded-full bg-primary-100" />
-      </div>
-      <div className="mt-3 h-3 w-1/2 rounded-full bg-primary" />
-      <div className="mt-2 h-2 w-3/4 rounded-full bg-line" />
-      <div className={cn("mt-4 grid gap-2", mobile ? "grid-cols-1" : "grid-cols-3")}>
-        <div className="h-10 rounded-lg bg-primary-50" />
-        <div className="h-10 rounded-lg bg-primary-50" />
-        <div className="h-10 rounded-lg bg-primary-50" />
-      </div>
-    </div>
+      <span className="border-b border-ink pb-0.5 transition-colors group-hover:border-primary group-hover:text-primary">
+        View case study
+      </span>
+      <ArrowUpRight
+        width={16}
+        height={16}
+        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      />
+    </a>
+  );
+}
+
+function Details({ project }: { project: Project }) {
+  return (
+    <>
+      <h3 className="font-display text-5xl leading-none font-medium text-ink uppercase lg:text-[2.75rem] xl:text-[3.25rem]">
+        {project.title}
+      </h3>
+      <p className="mt-4 text-sm font-medium text-primary uppercase">
+        {project.role} · {project.year}
+      </p>
+      <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">
+        {project.description}
+      </p>
+      <CaseStudyLink href={project.href} />
+    </>
+  );
+}
+
+function Cover({ project }: { project: Project }) {
+  return (
+    <Image
+      src={project.image}
+      alt={`${project.title} case study cover`}
+      width={1600}
+      height={1200}
+      sizes="(min-width: 1024px) 600px, 100vw"
+      className="aspect-[4/3] w-full bg-surface object-cover"
+    />
   );
 }
 
 export default function Work() {
+  const [active, setActive] = useState(0);
+  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // The active project is the last image whose top has passed the middle of the screen
+  useEffect(() => {
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const middle = window.innerHeight / 2;
+      let next = 0;
+      imageRefs.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= middle) next = i;
+      });
+      setActive(next);
+    }
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(update); // at most once per frame
+    }
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  function scrollToProject(i: number) {
+    imageRefs.current[i]?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  }
+
+  const project = PROJECTS[active];
+
   return (
-    <section id="work" className="py-20 md:py-28">
+    <section id="work" className="pt-16 pb-10 md:pt-24 md:pb-14 lg:pb-0">
       <Container>
-        <SectionTitle
-          eyebrow="Selected work"
-          title="Projects I'm proud of."
-          description="A selection of products I've designed, from early research to polished interfaces."
+        <SectionHeader
+          eyebrow="Project"
+          title="Featured works"
+          link={{
+            label: "View all projects",
+            href: "https://tarikul.framer.ai/work",
+          }}
+          className="border-b border-line pb-10 md:pb-14"
         />
 
-        <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">
-          {PROJECTS.map((project, i) => {
-            const bg = backgrounds[i % backgrounds.length];
-            return (
-              <Link key={project.title} href={project.href} className="group block">
-                <div
-                  className={cn(
-                    "flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[1.75rem] bg-gradient-to-br",
-                    bg,
-                  )}
-                >
-                  <Mockup
-                    mobile={project.category.startsWith("Mobile")}
-                    dark={i % 4 === 0 || i % 4 === 2}
-                  />
-                </div>
+        {/* Desktop: sticky details on the left, scrolling images on the right */}
+        <div className="hidden lg:grid lg:grid-cols-[5fr_7fr]">
+          <div className="sticky top-18 flex h-[calc(100svh-4.5rem)] flex-col justify-between pt-10 pb-24 pr-8 xl:pr-10">
+            <div className="flex items-start justify-between gap-6">
+              <ul className="space-y-1">
+                {PROJECTS.map((p, i) => (
+                  <li key={p.title}>
+                    <button
+                      type="button"
+                      onClick={() => scrollToProject(i)}
+                      className={cn(
+                        "cursor-pointer text-base transition-colors hover:text-primary",
+                        i === active ? "font-semibold text-ink" : "text-muted",
+                      )}
+                    >
+                      {p.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p
+                key={`n-${active}`}
+                className="work-in font-display text-5xl leading-none font-medium text-primary xl:text-6xl"
+              >
+                {pad(active + 1)}
+              </p>
+            </div>
 
-                <div className="mt-5 flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="text-xl font-bold text-ink transition-colors group-hover:text-primary">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted">
-                      {project.category} · {project.year}
-                    </p>
-                  </div>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-                    <ArrowUpRight width={18} height={18} />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+            <div key={`d-${active}`} className="work-in">
+              <Details project={project} />
+            </div>
+          </div>
+
+          {/* The left border is the middle line: it runs to the bottom of the section */}
+          <div className="border-l border-line pl-8 xl:pl-10">
+            {PROJECTS.map((p, i) => (
+              // Each image gets one full screen, so only one project is visible at a time
+              <div
+                key={p.title}
+                ref={(el) => {
+                  imageRefs.current[i] = el;
+                }}
+                className="flex h-[calc(100svh-4.5rem)] items-center"
+              >
+                <Cover project={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile and tablet: one project after another */}
+        <div className="divide-y divide-line lg:hidden">
+          {PROJECTS.map((p, i) => (
+            <article key={p.title} className="py-10">
+              <p className="mb-5 font-display text-5xl leading-none font-medium text-primary">
+                {pad(i + 1)}
+              </p>
+              <Cover project={p} />
+              <div className="mt-6">
+                <Details project={p} />
+              </div>
+            </article>
+          ))}
         </div>
       </Container>
     </section>
