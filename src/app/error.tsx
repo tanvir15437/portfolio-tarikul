@@ -1,0 +1,22 @@
+"use client"; // Error pages must be Client Components
+
+import { useEffect } from "react";
+
+export default function Error({
+  error,
+  retry,
+}: {
+  error: unknown;
+  retry: () => void;
+}) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
+  return (
+    <main>
+      <h2>Something went wrong!</h2>
+      <button onClick={() => retry()}>Try again</button>
+    </main>
+  );
+}
