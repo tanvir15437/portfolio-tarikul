@@ -31,6 +31,7 @@ export type Testimonial = {
 };
 
 export type Experience = {
+  initials: string; // shown in the logo square until real logos are added
   period: string;
   role: string;
   company: string;
@@ -45,4 +46,12 @@ export type AboutCard = {
 export type Faq = {
   question: string;
   answer: string;
+};
+
+export type ProcessStep = {
+  title: string;
+  description: string;
+  tools: string[];
+  timeline: string;
+  image: string; // file in public/
 };

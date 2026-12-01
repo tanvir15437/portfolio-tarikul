@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 type SectionHeaderProps = {
   eyebrow: string; // small label above the title
   title: string;
-  link: { label: string; href: string }; // the link on the right
+  link?: { label: string; href: string }; // optional link on the right
   className?: string;
 };
 
@@ -30,19 +30,21 @@ export default function SectionHeader({
           {title}
         </h2>
       </div>
-      <a
-        href={link.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium text-ink uppercase transition-colors hover:border-primary hover:text-primary"
-      >
-        {link.label}
-        <ArrowUpRight
-          width={16}
-          height={16}
-          className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
-      </a>
+      {link && (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium text-ink uppercase transition-colors hover:border-primary hover:text-primary"
+        >
+          {link.label}
+          <ArrowUpRight
+            width={16}
+            height={16}
+            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </a>
+      )}
     </div>
   );
 }

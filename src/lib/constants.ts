@@ -5,6 +5,7 @@ import type {
   Experience,
   Faq,
   NavLink,
+  ProcessStep,
   Project,
   Service,
   Testimonial,
@@ -185,6 +186,56 @@ export const SERVICES: Service[] = [
   },
 ];
 
+// From the Design Process in the CV. PLACEHOLDER: timelines are estimates and
+// the images are borrowed from projects; swap in real process photos later.
+export const PROCESS: ProcessStep[] = [
+  {
+    title: "Discover",
+    description:
+      "Understand the brand, the business goals and the users. I align with the team on the problem, success metrics and constraints before any design starts.",
+    tools: ["Brand & Goals", "Stakeholder Calls", "Brief"],
+    timeline: "1–2 Days",
+    image: "/images/tarikul-islam.png",
+  },
+  {
+    title: "Research",
+    description:
+      "User research, competitor analysis and Microsoft Clarity insights, collected into a moodboard and user flows that set the direction.",
+    tools: [
+      "Competitor Analysis",
+      "Microsoft Clarity",
+      "Moodboard",
+      "User Flows",
+    ],
+    timeline: "3–5 Days",
+    image: "/images/projects/sitebari.png",
+  },
+  {
+    title: "AI Exploration",
+    description:
+      "I use AI to explore MVP concepts fast: generating layouts, testing different directions and iterating before committing to high-fidelity design.",
+    tools: ["ChatGPT", "Claude", "Figma Make", "v0", "Lovable"],
+    timeline: "2–3 Days",
+    image: "/images/services/hungerly.jpg",
+  },
+  {
+    title: "Design",
+    description:
+      "High-fidelity UI in Figma for web and mobile, built on a design system, then reviewed with the team and refined through feedback.",
+    tools: ["Figma", "Design System", "Prototyping", "Review & Iterate"],
+    timeline: "1–3 Weeks",
+    image: "/images/services/pulse.png",
+  },
+  {
+    title: "Handoff",
+    description:
+      "Style guides, component libraries and organised files handed to developers. I stay involved during the build to keep it true to the design.",
+    tools: ["Style Guide", "Components", "Dev Handoff"],
+    timeline: "2–3 Days",
+    image: "/images/services/omnio-inbox.png",
+  },
+];
+
 // PLACEHOLDER: replace with real client quotes
 export const TESTIMONIALS: Testimonial[] = [
   {
@@ -207,21 +258,39 @@ export const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-// PLACEHOLDER: replace with your real experience
+// From the Framer site and CV
 export const EXPERIENCE: Experience[] = [
   {
-    period: "2025 — Present",
-    role: "Product Designer",
-    company: "Company Name",
+    initials: "AF",
+    period: "May 2026 — Present",
+    role: "UI/UX Designer",
+    company: "AdsFixter",
     description:
-      "Leading end-to-end design for core product features, from research to hand-off.",
+      "Designing four SaaS products (Sitebari, MailBari, Syncbari and Metabari) and the AdsFixter website, backed by user research and Microsoft Clarity analysis.",
   },
   {
-    period: "2024 — 2025",
-    role: "UI/UX Designer",
-    company: "Company Name",
+    initials: "SZ",
+    period: "Nov 2025 — Feb 2026",
+    role: "Jr. UI/UX Designer",
+    company: "SoftZen IT",
     description:
-      "Designed web and mobile interfaces and helped build the team's component library.",
+      "Designed wireframes, interactive prototypes and the final UI for a multi-vendor e-commerce and ride-sharing app, and built a design system with reusable components.",
+  },
+  {
+    initials: "SG",
+    period: "May 2025",
+    role: "Industrial Attachment",
+    company: "Selise Group",
+    description:
+      "A two-week onsite attachment where I designed and built a blood donation platform connecting donors with recipients for emergency requests.",
+  },
+  {
+    initials: "FL",
+    period: "Sep 2024 — Present",
+    role: "Freelance UI/UX Designer",
+    company: "Remote",
+    description:
+      "App and web design for client projects, including a self-service pizza vending machine, an interest-free loan platform and a school website.",
   },
 ];
 
