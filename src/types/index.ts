@@ -29,6 +29,11 @@ export type Experience = {
   description: string;
 };
 
+export type AboutCard = {
+  title: string;
+  description: string;
+};
+
 export type Faq = {
   question: string;
   answer: string;

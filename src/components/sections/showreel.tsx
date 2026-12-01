@@ -1,7 +1,6 @@
 "use client"; // Needs to react to play/pause, so it runs in the browser
 
 import { useRef, useState } from "react";
-import { Play } from "@/components/shared/icons";
 import { cn } from "@/lib/utils";
 
 // "#t=0.1" makes browsers show the first frame as the cover before playing
@@ -20,7 +19,7 @@ export default function Showreel() {
   return (
     <div
       id="showreel"
-      className="relative aspect-video overflow-hidden rounded-[1.75rem] bg-primary-900"
+      className="relative aspect-video overflow-hidden bg-primary-900"
     >
       <video
         ref={videoRef}
@@ -45,10 +44,12 @@ export default function Showreel() {
           <button
             type="button"
             onClick={handlePlay}
-            aria-label={started ? "Resume showreel" : "Play showreel with sound"}
-            className="glass-button pointer-events-auto grid size-18 cursor-pointer place-items-center rounded-full text-white transition-transform duration-300 hover:scale-110 active:scale-95 md:size-24"
+            aria-label={
+              started ? "Resume showreel" : "Play showreel with sound"
+            }
+            className="pointer-events-auto grid size-18 cursor-pointer place-items-center rounded-full bg-primary text-sm font-semibold text-white uppercase shadow-lg shadow-primary-900/30 transition-transform duration-300 hover:scale-110 active:scale-95 md:size-24 md:text-base"
           >
-            <Play width={34} height={34} className="relative drop-shadow-sm md:size-10" />
+            Play
           </button>
         </div>
       )}

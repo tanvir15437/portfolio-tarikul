@@ -1,6 +1,7 @@
 // All the text on the site lives here. Edit this file to change content.
 // Items marked "PLACEHOLDER" are examples: replace them with your real info.
 import type {
+  AboutCard,
   Experience,
   Faq,
   NavLink,
@@ -28,6 +29,30 @@ export const SOCIAL_LINKS: NavLink[] = [
   { label: "Dribbble", href: "#" },
   { label: "LinkedIn", href: "#" },
 ];
+
+export const ABOUT = {
+  headline:
+    "I'm a Product Designer who combines UX research, product thinking, and AI to create clearer digital experiences.",
+  description:
+    "I enjoy understanding how people interact with products, identifying what makes an experience confusing, and turning those insights into simple, useful interfaces. My work spans research, UX strategy, UI design, and product development.",
+  cards: [
+    {
+      title: "Research-led",
+      description:
+        "I use user research, competitor analysis, user journeys, and tools like Microsoft Clarity to understand real user behavior and make more informed design decisions.",
+    },
+    {
+      title: "Product-focused",
+      description:
+        "From websites to SaaS products, I work across the full design process — from understanding the problem and structuring the experience to designing and refining the final product.",
+    },
+    {
+      title: "AI-assisted",
+      description:
+        "I use AI as part of my design workflow to explore ideas faster, test different directions, and accelerate repetitive tasks — while keeping human-centered thinking at the core.",
+    },
+  ] satisfies AboutCard[],
+};
 
 // PLACEHOLDER: replace with your real projects
 export const PROJECTS: Project[] = [
