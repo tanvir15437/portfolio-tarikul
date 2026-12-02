@@ -31,7 +31,8 @@ export type Testimonial = {
 };
 
 export type Experience = {
-  initials: string; // shown in the logo square until real logos are added
+  initials: string; // shown when there is no logo
+  logo?: string; // file in public/
   period: string;
   role: string;
   company: string;

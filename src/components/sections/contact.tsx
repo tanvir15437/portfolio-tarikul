@@ -29,7 +29,7 @@ export default function Contact() {
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-semibold text-primary transition-colors hover:bg-primary-50"
+              className="mt-10 inline-flex max-w-full items-center gap-2 rounded-full bg-white px-5 py-4 text-sm font-semibold break-all text-primary transition-colors hover:bg-primary-50 sm:px-8 sm:text-base"
             >
               {CONTACT_EMAIL} <ArrowUpRight width={18} height={18} />
             </a>

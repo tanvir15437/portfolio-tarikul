@@ -15,6 +15,7 @@ export const SITE_NAME = "Tarikul Islam";
 export const SITE_ROLE = "UI/UX & Product Designer";
 export const CONTACT_EMAIL = "tarikulislamtanvir85@gmail.com";
 export const WHATSAPP_URL = "https://wa.me/8801726512261"; // opens a WhatsApp chat
+export const WHATSAPP_NUMBER = "+880 1726-512261"; // shown in the footer only
 export const CV_URL = "/tarikul-islam-cv.pdf"; // file lives in public/
 export const CURRENT_YEAR = 2026;
 
@@ -25,10 +26,12 @@ export const NAV_LINKS: NavLink[] = [
   { label: "FAQ", href: "/#faq" },
 ];
 
-// PLACEHOLDER: add your real profile links
+export const DRIBBBLE_URL = "https://dribbble.com/tarik15437";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/tarik23/";
+
 export const SOCIAL_LINKS: NavLink[] = [
-  { label: "Dribbble", href: "#" },
-  { label: "LinkedIn", href: "#" },
+  { label: "Dribbble", href: DRIBBBLE_URL },
+  { label: "LinkedIn", href: LINKEDIN_URL },
 ];
 
 export const ABOUT = {
@@ -94,8 +97,6 @@ export const PROJECTS: Project[] = [
     href: "https://tarikul.framer.ai/work/mail-bari",
   },
 ];
-
-export const DRIBBBLE_URL = "https://dribbble.com/tarik15437";
 
 // Work samples come from Dribbble and the Framer case studies
 export const SERVICES: Service[] = [
@@ -262,6 +263,7 @@ export const TESTIMONIALS: Testimonial[] = [
 export const EXPERIENCE: Experience[] = [
   {
     initials: "AF",
+    logo: "/images/companies/adsfixter.svg",
     period: "May 2026 — Present",
     role: "UI/UX Designer",
     company: "AdsFixter",
@@ -270,6 +272,7 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     initials: "SZ",
+    logo: "/images/companies/softzen.png",
     period: "Nov 2025 — Feb 2026",
     role: "Jr. UI/UX Designer",
     company: "SoftZen IT",
@@ -278,6 +281,7 @@ export const EXPERIENCE: Experience[] = [
   },
   {
     initials: "SG",
+    logo: "/images/companies/selise.png",
     period: "May 2025",
     role: "Industrial Attachment",
     company: "Selise Group",

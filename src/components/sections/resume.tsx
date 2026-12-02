@@ -1,14 +1,7 @@
+import Image from "next/image";
 import Container from "@/components/shared/container";
 import { Download } from "@/components/shared/icons";
 import { CV_URL, EXPERIENCE } from "@/lib/constants";
-import { cn } from "@/lib/utils";
-
-// Logo squares cycle through the brand blues
-const logoStyles = [
-  "bg-primary text-white",
-  "bg-primary-900 text-white",
-  "bg-primary-100 text-primary-700",
-];
 
 export default function Resume() {
   return (
@@ -42,19 +35,29 @@ export default function Resume() {
 
         {/* Right: one row per job, divided by lines */}
         <ol>
-          {EXPERIENCE.map((job, i) => (
+          {EXPERIENCE.map((job) => (
             <li
               key={job.company + job.period}
               className="flex gap-5 border-t border-line py-10 first:pt-0 first:border-t-0 md:gap-8 lg:first:border-t lg:first:pt-10"
             >
-              <span
-                aria-hidden
-                className={cn(
-                  "grid size-14 shrink-0 place-items-center font-display text-xl font-medium md:size-20 md:text-2xl",
-                  logoStyles[i % logoStyles.length],
+              {/* Every logo sits in the same white square, so they all look the same size */}
+              <span className="grid size-14 shrink-0 place-items-center overflow-hidden border border-line bg-white p-1.5 md:size-20 md:p-2">
+                {job.logo ? (
+                  <Image
+                    src={job.logo}
+                    alt={`${job.company} logo`}
+                    width={160}
+                    height={160}
+                    className="size-full object-contain"
+                  />
+                ) : (
+                  <span
+                    aria-hidden
+                    className="font-display text-xl font-medium text-primary md:text-2xl"
+                  >
+                    {job.initials}
+                  </span>
                 )}
-              >
-                {job.initials}
               </span>
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-muted md:text-base">
