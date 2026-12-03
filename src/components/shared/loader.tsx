@@ -5,7 +5,7 @@ const BLOCKS = 8;
 export default function Loader() {
   return (
     <div role="status" className="flex flex-col items-center gap-4">
-      <p className="text-lg font-semibold tracking-wide text-primary">
+      <p className="font-display text-2xl font-medium tracking-wide text-primary uppercase">
         loading
         <span className="loader-dot">.</span>
         <span className="loader-dot [animation-delay:0.2s]">.</span>

@@ -1,6 +1,7 @@
 "use client"; // Opens and closes the service rows
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import Container from "@/components/shared/container";
 import { Plus } from "@/components/shared/icons";
@@ -72,11 +73,14 @@ export default function Services() {
                         </p>
                         <div className="mt-8 grid gap-4 sm:grid-cols-2 md:gap-6">
                           {service.shots.map((shot) => (
-                            <a
+                            <Link
                               key={shot.src}
                               href={shot.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              // Case studies on this site open in the same tab, Dribbble in a new one
+                              {...(!shot.href.startsWith("/") && {
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                              })}
                               className="group relative block overflow-hidden"
                             >
                               <Image
@@ -92,7 +96,7 @@ export default function Services() {
                                 <br />
                                 Details
                               </span>
-                            </a>
+                            </Link>
                           ))}
                         </div>
                       </div>

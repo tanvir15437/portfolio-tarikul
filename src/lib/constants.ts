@@ -58,43 +58,47 @@ export const ABOUT = {
   ] satisfies AboutCard[],
 };
 
-// Case studies (full write-ups live on the Framer site)
+// Case studies. Full write-ups are in src/lib/case-studies.ts
 export const PROJECTS: Project[] = [
   {
+    slug: "adsfixter-website",
     title: "AdsFixter Website",
     role: "Product Designer",
     year: "2026",
     description:
       "Designing a unified digital experience for a company spanning software, SaaS, design, advertising, and marketing.",
     image: "/images/projects/adsfixter.png",
-    href: "https://tarikul.framer.ai/work/adsfixter-website",
+    categories: ["Website", "UX Research"],
   },
   {
+    slug: "site-bari",
     title: "SiteBari",
     role: "UX Research + Product Designer",
     year: "2026",
     description:
       "A no-code site builder that lets merchants launch and run their own online store. I ran user research and competitive analysis, used Microsoft Clarity to find usability issues, and designed the store builder and dashboard.",
     image: "/images/projects/sitebari.png",
-    href: "https://tarikul.framer.ai/work/site-bari",
+    categories: ["SaaS Product", "Website", "UX Research"],
   },
   {
+    slug: "sync-bari",
     title: "SyncBari",
     role: "Product Designer",
     year: "2026",
     description:
       "One inbox for every channel. A multi-tenant agency CRM that brings conversations, leads, clients, projects, invoices and payments into one workspace. I designed the web app, onboarding and marketing website from scratch.",
     image: "/images/projects/syncbari.jpg",
-    href: "https://tarikul.framer.ai/work/sync-bari",
+    categories: ["SaaS Product", "Website"],
   },
   {
+    slug: "mail-bari",
     title: "MailBari",
     role: "UX Researcher + Product Designer",
     year: "2026",
     description:
       "A custom email platform for businesses. After a competitor analysis, I designed the full dashboard and the marketing website with a clean, modern interface.",
     image: "/images/projects/mailbari.jpg",
-    href: "https://tarikul.framer.ai/work/mail-bari",
+    categories: ["SaaS Product", "Website", "UX Research"],
   },
 ];
 
@@ -176,12 +180,12 @@ export const SERVICES: Service[] = [
       {
         src: "/images/projects/sitebari.png",
         alt: "SiteBari case study",
-        href: "https://tarikul.framer.ai/work/site-bari",
+        href: "/projects/site-bari",
       },
       {
         src: "/images/projects/mailbari.jpg",
         alt: "MailBari case study",
-        href: "https://tarikul.framer.ai/work/mail-bari",
+        href: "/projects/mail-bari",
       },
     ],
   },

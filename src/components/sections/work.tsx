@@ -1,6 +1,7 @@
 "use client"; // Watches scrolling to know which project is in view
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Container from "@/components/shared/container";
 import { ArrowUpRight } from "@/components/shared/icons";
@@ -13,10 +14,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 function CaseStudyLink({ href }: { href: string }) {
   return (
-    <a
+    <Link
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
       className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink"
     >
       <span className="border-b border-ink pb-0.5 transition-colors group-hover:border-primary group-hover:text-primary">
@@ -27,7 +26,7 @@ function CaseStudyLink({ href }: { href: string }) {
         height={16}
         className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       />
-    </a>
+    </Link>
   );
 }
 
@@ -43,7 +42,7 @@ function Details({ project }: { project: Project }) {
       <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">
         {project.description}
       </p>
-      <CaseStudyLink href={project.href} />
+      <CaseStudyLink href={`/projects/${project.slug}`} />
     </>
   );
 }
@@ -107,7 +106,7 @@ export default function Work() {
           title="Featured works"
           link={{
             label: "View all projects",
-            href: "https://tarikul.framer.ai/work",
+            href: "/projects",
           }}
           className="border-b border-line pb-10 md:pb-14"
         />
